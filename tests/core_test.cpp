@@ -85,6 +85,26 @@ int main() {
   r.out.clear(); r.reset(); CHECK(r.out.size() == 1 && r.s.link_up());
   CHECK(r.s.write(104, 1) == WriteResult::NO_PERMISSION);
 
+  // Idle link: probed with ServerItem.Ind "bus connected", stays up when acknowledged
+  auto run = [&r](int ms) { for (int i = 0; i < ms; i += 10) { r.t += 10; r.s.tick(r.t); } };
+  { Rig q; q.s.begin(q.t); q.out.clear(); for (int i = 0; i < 20000; i++) { q.t += 10; q.s.tick(q.t); } CHECK(q.out.empty()); }  // silent before first contact
+  int ups = 0, downs = 0; r.s.on_link = [&](bool up) { (up ? ups : downs)++; };
+  r.reset(); r.set(3, {1}); r.out.clear(); run(29000); CHECK(r.out.empty()); run(1100);
+  CHECK(r.out.size() == 1 && (B(r.out[0].begin() + 5, r.out[0].end() - 2) == B{0xF0, 0xC2, 0, 10, 0, 1, 0, 10, 1, 1}));
+  r.ack(); CHECK(r.s.link_up() && r.s.value(3) == 1);
+  // Any traffic postpones the probe
+  r.out.clear(); run(20000); r.set(3, {1}); r.out.clear(); run(20000); CHECK(r.out.empty());
+  // Cable pulled: lost without any command, values unknown, start refused
+  run(12000); CHECK(r.out.size() == 4 && !r.s.link_up() && downs == 1 && !r.s.has_value(3));
+  CHECK(r.s.write(104, 1) == WriteResult::NO_LINK);
+  // Plugged in again: the next acknowledged probe restores the link, not the start permission
+  r.out.clear(); run(28000); CHECK(r.out.empty()); run(1200); CHECK(r.out.size() >= 1); r.ack();
+  CHECK(r.s.link_up() && ups == 1); CHECK(r.s.write(104, 1) == WriteResult::NO_PERMISSION);
+  // Indications off: no probe, silence of a polling controller is enough
+  r.msg({0xF0, 2, 0, 17, 0, 1, 0, 17, 1, 0}); r.ack(); r.out.clear();
+  run(59000); CHECK(r.s.link_up()); run(1100); CHECK(!r.s.link_up() && r.out.empty() && downs == 2);
+  r.msg({0xF0, 2, 0, 17, 0, 1, 0, 17, 1, 1}); r.ack(); CHECK(r.s.link_up());
+
   // Random input must not crash
   srand(1); for (int i = 0; i < 2000000; i++) { if (i % 50 == 0) r.t += 70; uint8_t x = rand(); if (i % 7 == 0) x = 0x68; r.s.feed(x, r.t); if (i % 100 == 0) r.s.tick(r.t); }
   for (int i = 0; i < 200000; i++) { r.reset(); B p{0xF0, uint8_t(rand() % 13)}; int n = rand() % 24; while (n--) p.push_back(rand() % 5 ? rand() % 20 : rand()); r.msg(p); }

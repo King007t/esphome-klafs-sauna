@@ -35,7 +35,9 @@ Built into the component, not configurable:
 - Temperature control and all protective functions stay in the KLAFS controller.
 
 If the link is lost, the thermostat keeps the last known mode. Check `Controller Link` before you
-rely on it.
+rely on it. A lost link is noticed after about 30 seconds of silence, also without a command: the ESP32
+then sends a "bus connected" indication, which the controller has to acknowledge. If the controller
+has switched indications off and polls instead, it counts as lost after 60 seconds of silence.
 
 ## Repository layout
 
@@ -138,6 +140,7 @@ number:
 | Does it need a presence pin? | If the KNX symbol does not appear, compare the pins of an original module |
 | Requests spanning more data than fits one frame | The response is cut to what fits; the protocol document does not define this |
 | Switch to 115200 baud | Implemented as documented, untested on hardware |
+| Does the controller acknowledge the idle probe (`F0 C2`, server item 10)? | Watch `Controller Link` for a few minutes in standby. If it drops every 30 s, keep the log |
 | Meaning of error codes 1-99 | Not in the manual, therefore shown as a number |
 
 ## Troubleshooting

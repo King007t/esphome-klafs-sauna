@@ -14,6 +14,8 @@ static const size_t MAX_QUEUE = 24;
 static const uint32_t RX_GAP_MS = 60;         // incomplete frame is dropped after this gap
 static const uint32_t ACK_TIMEOUT_MS = 150;
 static const uint8_t MAX_ATTEMPTS = 4;        // first transmission + 3 repetitions
+static const uint32_t PROBE_IDLE_MS = 30000;  // silence before the link is probed
+static const uint32_t POLL_LOST_MS = 60000;   // silence before a polling controller counts as lost
 
 static const uint8_t ERR_NONE = 0, ERR_NO_ELEMENT = 2, ERR_NOT_WRITEABLE = 4, ERR_NOT_SUPPORTED = 5, ERR_PARAMETER = 6,
                      ERR_BAD_LENGTH = 9;
@@ -145,6 +147,8 @@ void BaosServer::feed(uint8_t byte, uint32_t now) {
         this->in_flight_ = false;
         this->tx_odd_ = !this->tx_odd_;
         this->tx_.pop_front();
+        this->last_heard_ = now;
+        this->set_link_(true);
       }
       return;
     }
@@ -163,6 +167,7 @@ void BaosServer::feed(uint8_t byte, uint32_t now) {
       const uint8_t control = this->rx_[1];
       this->rx_.clear();
       this->bad_frames_ = 0;
+      this->last_heard_ = now;
       if (this->on_transmit)
         this->on_transmit({ACK});
       if (control == 0x40) {  // reset request: the controller (re)starts the session
@@ -216,6 +221,7 @@ void BaosServer::feed(uint8_t byte, uint32_t now) {
 void BaosServer::handle_frame_(uint8_t control, const Bytes &payload, uint32_t now) {
   if (this->on_transmit)
     this->on_transmit({ACK});
+  this->last_heard_ = now;
   this->set_link_(true);
   // Same frame count bit and content: repetition because our ACK got lost.
   if (control == this->last_control_ && payload == this->last_payload_)
@@ -535,13 +541,10 @@ void BaosServer::tick(uint32_t now) {
       return;
     }
     // Give up. Dropping the whole queue makes sure no stale start command is delivered later.
-    this->in_flight_ = false;
-    this->tx_.clear();
-    this->invalidate_();
-    if (this->baud_ != 19200)
-      this->pending_baud_ = 19200;
-    this->set_link_(false);
+    this->drop_link_(now);
   }
+  if (this->tx_.empty())
+    this->supervise_(now);
   if (this->tx_.empty()) {
     if (this->pending_baud_ != 0) {
       this->baud_ = this->pending_baud_;
@@ -556,7 +559,34 @@ void BaosServer::tick(uint32_t now) {
   this->transmit_front_(now);
 }
 
+/// Notice a dead line even if nobody sends a command.
+void BaosServer::supervise_(uint32_t now) {
+  if (!this->link_seen_ || this->pending_baud_ != 0)
+    return;
+  const uint32_t silence = now - this->last_heard_;
+  if (this->items_[17][0] != 0) {
+    // ServerItem.Ind "bus connected": changes nothing in the controller, but has to be acknowledged.
+    // Continues while the link is down, so that a quiet controller is found again.
+    if (silence >= PROBE_IDLE_MS)
+      this->enqueue_({MAIN_SERVICE, 0xC2, 0, 10, 0, 1, 0, 10, 1, this->items_[10][0]});
+  } else if (this->link_ && silence >= POLL_LOST_MS) {
+    // Indications are switched off: the controller has to poll, so silence alone is conclusive.
+    this->drop_link_(now);
+  }
+}
+
+void BaosServer::drop_link_(uint32_t now) {
+  this->in_flight_ = false;
+  this->tx_.clear();
+  this->invalidate_();
+  if (this->baud_ != 19200)
+    this->pending_baud_ = 19200;
+  this->last_heard_ = now;  // next probe after another idle period
+  this->set_link_(false);
+}
+
 void BaosServer::set_link_(bool up) {
+  this->link_seen_ |= up;
   if (up == this->link_)
     return;
   this->link_ = up;

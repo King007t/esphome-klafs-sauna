@@ -61,6 +61,8 @@ class BaosServer {
   void enqueue_(Bytes payload);
   void transmit_front_(uint32_t now);
   void set_link_(bool up);
+  void drop_link_(uint32_t now);
+  void supervise_(uint32_t now);
   void invalidate_();
 
   std::array<State, DATAPOINT_COUNT> states_{};
@@ -82,6 +84,8 @@ class BaosServer {
   uint32_t pending_baud_{0};
   uint8_t bad_frames_{0};
   bool link_{false};
+  bool link_seen_{false};    // the controller has answered at least once
+  uint32_t last_heard_{0};   // last valid frame or ACK, or the last failed attempt
 };
 
 }  // namespace klafs_baos
