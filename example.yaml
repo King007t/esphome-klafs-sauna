@@ -1,9 +1,17 @@
-# Device configuration for the ESPHome Device Builder. Create a new ESP32 device,
-# replace its YAML with this file and add the entries from secrets.yaml.example
-# to your secrets. Package and component are pulled from GitHub at build time.
+# =============================================================================
+# Device configuration for the ESPHome Device Builder (Home Assistant add-on).
+#
+# Create a new ESP32 device in the add-on, open its YAML and replace the content
+# with this file. Add the four secrets from secrets.yaml.example to the add-on's
+# "Secrets" (the API key the add-on generated for the device can be reused).
+#
+# The sauna logic and the klafs_baos component are pulled from GitHub at build
+# time; nothing needs to be copied into the add-on.
+# =============================================================================
 substitutions:
   name: klafs-sauna
   friendly_name: KLAFS Sauna
+  # Optional overrides of the package defaults:
   # tx_pin: GPIO17
   # rx_pin: GPIO16
   # programs: "Sauna, Sanarium"
@@ -17,8 +25,10 @@ esp32:
   framework:
     type: esp-idf
 
+# VERBOSE shows every frame on the serial link. Keep it for the first tests and
+# set it to DEBUG once everything works.
 logger:
-  level: VERBOSE        # shows every frame; set to DEBUG once everything works
+  level: VERBOSE
   logs:
     component: ERROR
 
@@ -39,24 +49,23 @@ wifi:
 
 captive_portal:
 
+# BAOS module emulation and entity platforms from this repository
 external_components:
   - source: github://King007t/esphome-klafs-sauna@main
     components: [klafs_baos]
 
+# Sauna package (serial link, entities, climate)
 packages:
   klafs: github://King007t/esphome-klafs-sauna/klafs-sauna.yaml@main
 
-# Local copies instead of GitHub:
-# external_components:
-#   - source:
-#       type: local
-#       path: components
-#     components: [klafs_baos]
-# packages:
-#   klafs: !include klafs-sauna.yaml
+# Narrow the setpoint range of the thermostat (package default: 40-100 °C)
+# climate:
+#   - id: !extend klafs_climate
+#     min_temperature: 60
+#     max_temperature: 90
 
-# Identity captured from an original module with sniffer.yaml, if the
-# controller does not accept the placeholders:
+# Identity captured from an original module with sniffer.yaml, only if the
+# controller does not accept the placeholders
 # klafs_baos:
 #   id: klafs
 #   server_items:

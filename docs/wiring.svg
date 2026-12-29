@@ -1,26 +1,222 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
-  <title>KLAFS controller to ESP32 wiring</title>
-  <rect width="1000" height="430" fill="#fff"/>
-  <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="700">KLAFS controller to ESP32</text>
-  <text x="500" y="58" text-anchor="middle" fill="#57606a">Header pin numbers are not known: identify the four signals first (README, step 1)</text>
-  <g fill="#f6f8fa" stroke="#8c959f">
-    <rect x="30" y="90" width="250" height="250" rx="8"/><rect x="390" y="90" width="220" height="250" rx="8"/><rect x="720" y="90" width="250" height="250" rx="8"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="850" viewBox="0 0 1100 850" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>KLAFS sauna controller to ESP32 wiring</title>
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrowlight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e7ecf0"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="850" fill="#ffffff"/>
+  <text x="550" y="38" font-size="22" font-weight="700" text-anchor="middle" fill="#1f2328">KLAFS sauna controller ↔ ESP32 wiring</text>
+  <text x="550" y="60" font-size="13" text-anchor="middle" fill="#57606a">An adapter board with a digital isolator takes the place of the KNX plug-in module · ESP32 outside the housing</text>
+
+  <!-- ===== Controller housing ===== -->
+  <g filter="url(#shadow)">
+  <rect x="40" y="90" width="650" height="400" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M40 100 a10 10 0 0 1 10 -10 h630 a10 10 0 0 1 10 10 v26 h-650 z" fill="#8a4b2a"/>
   </g>
-  <g text-anchor="middle" font-weight="700">
-    <text x="155" y="116">Controller, module socket</text><text x="500" y="116">Digital isolator</text><text x="845" y="116">ESP32 DevKit</text>
+  <text x="365.0" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">Inside the controller housing (210xx) or the power unit (21040 T)</text>
+  <text x="56" y="148" font-size="11" fill="#cf222e">mains voltage inside: switch off and secure the main switch before opening</text>
+
+  <!-- ===== Main board ===== -->
+  <rect x="56" y="162" width="236" height="312" rx="4" fill="#2d5a43" stroke="#1d3f2e"/>
+  <text x="70" y="184" font-size="12" font-weight="600" fill="#ffffff">Main board</text>
+  <rect x="70" y="198" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <rect x="116" y="198" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <rect x="162" y="198" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <rect x="70" y="240" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <rect x="116" y="240" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <rect x="162" y="240" width="38" height="34" rx="2" fill="#11261b" stroke="#0b1a12"/>
+  <text x="135" y="292" font-size="10" text-anchor="middle" fill="#b7d3c4">relays, mains</text>
+  <rect x="92" y="312" width="60" height="44" rx="2" fill="#0b1a12" stroke="#4f7f68"/>
+  <text x="122" y="338" font-size="10" text-anchor="middle" fill="#b7d3c4">CPU</text>
+  <rect x="66" y="412" width="98" height="26" rx="2" fill="#2f8f4e" stroke="#7fc79a"/>
+  <rect x="172" y="412" width="86" height="26" rx="2" fill="#2f8f4e" stroke="#7fc79a"/>
+  <circle cx="90" cy="425" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="140" cy="425" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="193" cy="425" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="237" cy="425" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <text x="115" y="404" font-size="10" font-weight="600" text-anchor="middle" fill="#ffffff">KNX+  KNX−</text>
+  <text x="215" y="404" font-size="10" font-weight="600" text-anchor="middle" fill="#ffffff">door contact</text>
+  <text x="115" y="454" font-size="10" text-anchor="middle" fill="#ffffff">X3 / X22</text>
+  <text x="115" y="467" font-size="10" font-weight="600" text-anchor="middle" fill="#ffd8a8">leave empty</text>
+  <text x="215" y="454" font-size="10" text-anchor="middle" fill="#ffffff">X3 / X16</text>
+  <text x="215" y="467" font-size="10" font-weight="600" text-anchor="middle" fill="#ffd8a8">required</text>
+  <text x="286" y="184" font-size="10" font-weight="600" text-anchor="end" fill="#ffffff">module socket</text>
+  <rect x="254" y="192" width="30" height="206" rx="2" fill="#1f2328" stroke="#8c959f"/>
+  <rect x="260" y="199" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="199" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="219" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="219" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="239" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="239" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="259" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="259" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="279" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="279" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="299" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="299" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="319" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="319" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="339" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="339" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="359" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="359" width="7" height="7" fill="#8b949e"/>
+  <rect x="260" y="379" width="7" height="7" fill="#8b949e"/>
+  <rect x="272" y="379" width="7" height="7" fill="#8b949e"/>
+
+  <!-- ===== Adapter board in place of the KNX module ===== -->
+  <line x1="296" y1="202.5" x2="344" y2="202.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="222.5" x2="344" y2="222.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="242.5" x2="344" y2="242.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="262.5" x2="344" y2="262.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="282.5" x2="344" y2="282.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="302.5" x2="344" y2="302.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="322.5" x2="344" y2="322.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="342.5" x2="344" y2="342.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="362.5" x2="344" y2="362.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="382.5" x2="344" y2="382.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <rect x="326" y="172" width="348" height="254" rx="4" fill="#1b4d8c" stroke="#123a6b"/>
+  <rect x="330" y="192" width="14" height="206" rx="1" fill="#c9d1d9" stroke="#8b949e"/>
+  <line x1="296" y1="202.5" x2="352" y2="202.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="222.5" x2="352" y2="222.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="242.5" x2="352" y2="242.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="262.5" x2="352" y2="262.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="282.5" x2="352" y2="282.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="302.5" x2="352" y2="302.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="322.5" x2="352" y2="322.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="342.5" x2="352" y2="342.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="362.5" x2="352" y2="362.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <line x1="296" y1="382.5" x2="352" y2="382.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+  <text x="500" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">Adapter board (replaces the KNX module)</text>
+  <path d="M352 232 H374" fill="none" stroke="#ff7b72" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="374" y="222" width="42" height="20" rx="3" fill="#0b2545" stroke="#ff7b72"/>
+  <text x="395" y="236" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff">VCC</text>
+  <line x1="416" y1="232" x2="466" y2="232" stroke="#ff7b72" stroke-width="3" stroke-linecap="round"/>
+  <line x1="576" y1="232" x2="642" y2="232" stroke="#ff7b72" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 276 H374" fill="none" stroke="#c9d1d9" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="374" y="266" width="42" height="20" rx="3" fill="#0b2545" stroke="#c9d1d9"/>
+  <text x="395" y="280" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff">GND</text>
+  <line x1="416" y1="276" x2="466" y2="276" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/>
+  <line x1="576" y1="276" x2="642" y2="276" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 320 H374" fill="none" stroke="#56d364" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="374" y="310" width="42" height="20" rx="3" fill="#0b2545" stroke="#56d364"/>
+  <text x="395" y="324" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff">TX</text>
+  <line x1="416" y1="320" x2="466" y2="320" stroke="#56d364" stroke-width="3" stroke-linecap="round"/>
+  <line x1="576" y1="320" x2="642" y2="320" stroke="#56d364" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 364 H374" fill="none" stroke="#d2a8ff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="374" y="354" width="42" height="20" rx="3" fill="#0b2545" stroke="#d2a8ff"/>
+  <text x="395" y="368" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff">RX</text>
+  <line x1="416" y1="364" x2="466" y2="364" stroke="#d2a8ff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="576" y1="364" x2="642" y2="364" stroke="#d2a8ff" stroke-width="3" stroke-linecap="round"/>
+  <rect x="466" y="212" width="110" height="172" rx="3" fill="#0b2545" stroke="#9fb8d9"/>
+  <text x="472" y="236" font-size="10" fill="#9fb8d9">VDD1</text>
+  <text x="570" y="236" font-size="10" text-anchor="end" fill="#9fb8d9">VDD2</text>
+  <text x="472" y="280" font-size="10" fill="#9fb8d9">GND1</text>
+  <text x="570" y="280" font-size="10" text-anchor="end" fill="#9fb8d9">GND2</text>
+  <text x="472" y="324" font-size="10" fill="#9fb8d9">IN</text>
+  <text x="570" y="324" font-size="10" text-anchor="end" fill="#9fb8d9">OUT</text>
+  <text x="472" y="368" font-size="10" fill="#9fb8d9">OUT</text>
+  <text x="570" y="368" font-size="10" text-anchor="end" fill="#9fb8d9">IN</text>
+  <line x1="502" y1="320" x2="540" y2="320" stroke="#e7ecf0" stroke-width="2" marker-end="url(#arrowlight)"/>
+  <line x1="540" y1="364" x2="502" y2="364" stroke="#e7ecf0" stroke-width="2" marker-end="url(#arrowlight)"/>
+  <text x="521" y="402" font-size="10" text-anchor="middle" fill="#ffffff">digital isolator, e.g. ISO7721, ADuM1201</text>
+  <text x="521" y="416" font-size="10" text-anchor="middle" fill="#9fb8d9">100 nF at each supply pin</text>
+  <line x1="521" y1="206" x2="521" y2="390" stroke="#ff7b72" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="642" y="216" width="24" height="166" rx="2" fill="#2f8f4e" stroke="#1f6e3a"/>
+  <circle cx="654" cy="232" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="654" cy="276" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="654" cy="320" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <circle cx="654" cy="364" r="6" fill="#e7ecf0" stroke="#1f6e3a"/>
+  <text x="306" y="444" font-size="11" font-weight="600" fill="#cf222e">2 × 10 pins: which four carry VCC, GND, TX and RX is not documented.</text>
+  <text x="306" y="461" font-size="11" fill="#cf222e">Dashed: identify these pins first. Leave all other pins open.</text>
+
+  <!-- ===== ESP32 ===== -->
+  <g filter="url(#shadow)">
+  <rect x="820" y="90" width="240" height="400" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M820 100 a10 10 0 0 1 10 -10 h220 a10 10 0 0 1 10 10 v26 h-240 z" fill="#24292f"/>
   </g>
-  <g text-anchor="middle" font-size="12" fill="#57606a">
-    <text x="155" y="136">inside the housing (mains!)</text><text x="500" y="136">2 channels, opposite directions</text><text x="845" y="136">outside, own USB supply</text>
-  </g>
-  <line x1="500" y1="150" x2="500" y2="330" stroke="#cf222e" stroke-width="2" stroke-dasharray="7 5"/>
-  <g stroke-width="2.5" fill="none">
-    <path d="M280 175H390M610 175H720" stroke="#cf222e"/><path d="M280 220H390M610 220H720" stroke="#1f2328"/>
-    <path d="M280 265H390M610 265H720" stroke="#1a7f37"/><path d="M280 310H390M610 310H720" stroke="#0969da"/>
-  </g>
-  <g text-anchor="end"><text x="270" y="180">VCC (3.3 or 5 V)</text><text x="270" y="225">GND</text><text x="270" y="270">TX</text><text x="270" y="315">RX</text></g>
-  <g><text x="400" y="180">VDD side 1</text><text x="400" y="225">GND 1</text><text x="400" y="270">IN</text><text x="400" y="315">OUT</text></g>
-  <g text-anchor="end"><text x="600" y="180">VDD 2</text><text x="600" y="225">GND 2</text><text x="600" y="270">OUT</text><text x="600" y="315">IN</text></g>
-  <g><text x="730" y="180">3V3</text><text x="730" y="225">GND</text><text x="730" y="270">GPIO16 (RX)</text><text x="730" y="315">GPIO17 (TX)</text></g>
-  <text x="500" y="375" text-anchor="middle" font-weight="700" fill="#cf222e">Do not connect the two GND sides with each other.</text>
-  <text x="500" y="400" text-anchor="middle" fill="#57606a">Do not power the ESP32 from the socket. 100 nF at each isolator supply pin.</text>
+  <text x="940.0" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">ESP32 DevKit (esp32dev)</text>
+  <text x="940" y="146" font-size="12" text-anchor="middle" fill="#57606a">outside the housing</text>
+  <rect x="902" y="166" width="138" height="272" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <rect x="921" y="180" width="100" height="70" rx="3" fill="#c9d1d9" stroke="#8b949e"/>
+  <text x="971" y="219" font-size="10" text-anchor="middle" fill="#1f2328">ESP32-WROOM-32</text>
+  <rect x="951" y="404" width="40" height="22" rx="4" fill="#8b949e"/>
+  <text x="971" y="419" font-size="9" text-anchor="middle" fill="#0d1117">USB</text>
+  <rect x="828" y="216" width="18" height="166" rx="3" fill="#1f2328"/>
+  <circle cx="837" cy="232" r="3" fill="#e7ecf0"/>
+  <text x="852" y="236" font-size="12" font-weight="600" fill="#1f2328">3V3</text>
+  <circle cx="837" cy="276" r="3" fill="#e7ecf0"/>
+  <text x="852" y="280" font-size="12" font-weight="600" fill="#1f2328">GND</text>
+  <circle cx="837" cy="320" r="3" fill="#e7ecf0"/>
+  <text x="852" y="324" font-size="12" font-weight="600" fill="#1f2328">RX2</text>
+  <text x="852" y="336" font-size="9" fill="#57606a">GPIO16</text>
+  <circle cx="837" cy="364" r="3" fill="#e7ecf0"/>
+  <text x="852" y="368" font-size="12" font-weight="600" fill="#1f2328">TX2</text>
+  <text x="852" y="380" font-size="9" fill="#57606a">GPIO17</text>
+
+  <!-- ===== Cable to the ESP32 ===== -->
+  <line x1="654" y1="232" x2="837" y2="232" stroke="#e36209" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="654" y1="276" x2="837" y2="276" stroke="#1f2328" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="654" y1="320" x2="837" y2="320" stroke="#1a7f37" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="654" y1="364" x2="837" y2="364" stroke="#8250df" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="703.0" y="223" width="104" height="18" rx="9" fill="#ffffff" stroke="#e36209"/>
+  <text x="755" y="236" font-size="11" font-weight="600" text-anchor="middle" fill="#e36209">3V3 → VDD2</text>
+  <rect x="703.0" y="267" width="104" height="18" rx="9" fill="#ffffff" stroke="#1f2328"/>
+  <text x="755" y="280" font-size="11" font-weight="600" text-anchor="middle" fill="#1f2328">GND → GND2</text>
+  <rect x="703.0" y="311" width="104" height="18" rx="9" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="755" y="324" font-size="11" font-weight="600" text-anchor="middle" fill="#1a7f37">OUT → GPIO16</text>
+  <rect x="703.0" y="355" width="104" height="18" rx="9" fill="#ffffff" stroke="#8250df"/>
+  <text x="755" y="368" font-size="11" font-weight="600" text-anchor="middle" fill="#8250df">GPIO17 → IN</text>
+  <text x="755" y="404" font-size="11" text-anchor="middle" fill="#57606a">4-wire cable</text>
+  <line x1="971" y1="426" x2="971" y2="512" stroke="#cf222e" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="881" y="504" width="180" height="26" rx="13" fill="#ffffff" stroke="#cf222e"/>
+  <text x="971" y="521" font-size="12" font-weight="600" text-anchor="middle" fill="#cf222e">own USB power supply, 5 V</text>
+  <line x1="521" y1="494" x2="521" y2="514" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="331" y="506" width="380" height="22" rx="11" fill="#ffffff" stroke="#cf222e"/>
+  <text x="521" y="521" font-size="12" font-weight="600" text-anchor="middle" fill="#cf222e">isolation barrier: never connect GND of the socket and GND2</text>
+
+  <!-- ===== Variant: recording an original module ===== -->
+  <rect x="40" y="552" width="640" height="104" rx="10" fill="#fff8e6" stroke="#d4a017"/>
+  <text x="56" y="576" font-size="13" font-weight="600" fill="#1f2328">Variant: listen to an original KNX module (sniffer.yaml)</text>
+  <text x="56" y="602" font-size="11" fill="#1f2328">Controller TX</text>
+  <line x1="134" y1="598" x2="216" y2="598" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="222" y="602" font-size="11" font-weight="600" fill="#1f2328">GPIO16</text>
+  <text x="56" y="630" font-size="11" fill="#1f2328">Module TX</text>
+  <line x1="134" y1="626" x2="216" y2="626" stroke="#8250df" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="222" y="630" font-size="11" font-weight="600" fill="#1f2328">GPIO27</text>
+  <text x="300" y="598" font-size="12" fill="#1f2328">1. the original module stays in its socket, both lines are tapped</text>
+  <text x="300" y="617" font-size="12" fill="#1f2328">2. both isolator channels point to the ESP32 (ISO7720, ADuM1200)</text>
+  <text x="300" y="636" font-size="12" fill="#1f2328">3. flash sniffer.yaml: the ESP32 only listens</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="700" y="552" width="360" height="104" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="716" y="576" font-size="13" font-weight="600" fill="#1f2328">Legend</text>
+  <line x1="716" y1="596" x2="744" y2="596" stroke="#ff7b72" stroke-width="3.5"/>
+  <text x="752" y="600" font-size="11" fill="#1f2328">supply from the socket</text>
+  <line x1="716" y1="616" x2="744" y2="616" stroke="#e36209" stroke-width="3.5"/>
+  <text x="752" y="620" font-size="11" fill="#1f2328">3.3 V from the ESP32</text>
+  <line x1="716" y1="636" x2="744" y2="636" stroke="#1f2328" stroke-width="3.5"/>
+  <text x="752" y="640" font-size="11" fill="#1f2328">GND (two separate)</text>
+  <line x1="888" y1="596" x2="916" y2="596" stroke="#1a7f37" stroke-width="3.5"/>
+  <text x="924" y="600" font-size="11" fill="#1f2328">data to the ESP32</text>
+  <line x1="888" y1="616" x2="916" y2="616" stroke="#8250df" stroke-width="3.5"/>
+  <text x="924" y="620" font-size="11" fill="#1f2328">data from the ESP32</text>
+  <line x1="888" y1="636" x2="916" y2="636" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="924" y="640" font-size="11" fill="#1f2328">isolation barrier</text>
+
+  <!-- ===== Notes ===== -->
+  <text x="40" y="684" font-size="12" fill="#1f2328">• The socket is the one for the KNX module: KLAFS manual 50701509, pages 6 and 7.</text>
+  <text x="40" y="706" font-size="12" fill="#1f2328">• Never power the ESP32 from the socket: the original module draws only 5 to 30 mA there. The socket supplies side 1 of the isolator, nothing else.</text>
+  <text x="40" y="728" font-size="12" fill="#1f2328">• The KNX terminals (X3 on the 21033, X22 on the 21040 T) belong to the original module. No KNX bus is connected in this setup.</text>
+  <text x="40" y="750" font-size="12" fill="#1f2328">• Remote start requires the door contact switch (X3 on the 21033, X16 on the 21040 T).</text>
+  <text x="40" y="772" font-size="12" fill="#1f2328">• IN and OUT describe the signal direction; the pin labels on an isolator breakout board may differ, check its data sheet.</text>
+  <text x="40" y="794" font-size="12" fill="#1f2328">• Nothing received: swap TX and RX of the socket, then check that side 1 of the isolator has a supply voltage.</text>
+  <text x="40" y="816" font-size="12" fill="#1f2328">• Never connect a PC or another grounded device to the open controller without the isolator.</text>
 </svg>

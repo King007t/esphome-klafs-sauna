@@ -2,17 +2,34 @@
 # KLAFS sauna controllers, series 21 - ESPHome package.
 # The ESP32 takes the place of the KLAFS KNX module (Weinzierl BAOS 830).
 #
-# Include it from your device configuration, see example.yaml.
-# Status, wiring and datapoints: see README.md
+# This file contains only the device logic (serial link, entities, climate).
+# Include it from your device configuration together with the klafs_baos
+# component, see example.yaml:
+#
+#   external_components:
+#     - source: github://King007t/esphome-klafs-sauna@main
+#       components: [klafs_baos]
+#   packages:
+#     klafs: github://King007t/esphome-klafs-sauna/klafs-sauna.yaml@main
+#
+# Substitutions below can be overridden in the device configuration.
+# Status, wiring, datapoints and safety: see README.md
 # =============================================================================
 substitutions:
-  tx_pin: GPIO17   # -> isolator -> controller RX
-  rx_pin: GPIO16   # <- isolator <- controller TX
-  programs: "Sauna"   # comma separated: Sauna, Sanarium, InfraPlus, Steam Bath
+  # ESP32 UART2 pins. Default: GPIO17 (TX -> isolator -> controller RX),
+  # GPIO16 (RX <- isolator <- controller TX)
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  # Programs of your controller, shown as climate presets. Comma separated:
+  # Sauna, Sanarium, InfraPlus, Steam Bath
+  programs: "Sauna"
 
 esphome:
-  min_version: 2026.9.0
+  min_version: 2026.9.0   # OTA encryption
 
+# -----------------------------------------------------------------------------
+# Serial link: 19200 baud, 8 data bits, even parity, 1 stop bit
+# -----------------------------------------------------------------------------
 uart:
   id: uart_klafs
   tx_pin: ${tx_pin}
@@ -31,8 +48,7 @@ klafs_baos:
 
 # -----------------------------------------------------------------------------
 # Thermostat: the intended control. Heating starts only while the controller
-# grants start permission (datapoint 3). Other programs: Sanarium, InfraPlus,
-# Steam Bath (as far as your controller has them).
+# grants start permission (datapoint 3).
 # -----------------------------------------------------------------------------
 climate:
   - platform: klafs_baos
@@ -42,6 +58,9 @@ climate:
     min_temperature: 40
     max_temperature: 100
 
+# -----------------------------------------------------------------------------
+# Status reported by the controller
+# -----------------------------------------------------------------------------
 binary_sensor:
   - platform: klafs_baos
     name: Running
@@ -113,6 +132,10 @@ sensor:
     datapoint: 302
     entity_category: diagnostic
 
+# -----------------------------------------------------------------------------
+# Light, fan and operating time. The state always follows the controller's
+# status datapoint, never the command.
+# -----------------------------------------------------------------------------
 switch:
   - platform: klafs_baos
     name: Cabin Light
