@@ -1,0 +1,184 @@
+# =============================================================================
+# KLAFS sauna controllers, series 21 - ESPHome package.
+# The ESP32 takes the place of the KLAFS KNX module (Weinzierl BAOS 830).
+#
+# Include it from your device configuration, see example.yaml.
+# Status, wiring and datapoints: see README.md
+# =============================================================================
+substitutions:
+  tx_pin: GPIO17   # -> isolator -> controller RX
+  rx_pin: GPIO16   # <- isolator <- controller TX
+  programs: "Sauna"   # comma separated: Sauna, Sanarium, InfraPlus, Steam Bath
+
+esphome:
+  min_version: 2026.9.0
+
+uart:
+  id: uart_klafs
+  tx_pin: ${tx_pin}
+  rx_pin: ${rx_pin}
+  baud_rate: 19200
+  data_bits: 8
+  parity: EVEN
+  stop_bits: 1
+  rx_buffer_size: 512
+
+klafs_baos:
+  id: klafs
+  uart_id: uart_klafs
+  controller_link:
+    name: Controller Link
+
+# -----------------------------------------------------------------------------
+# Thermostat: the intended control. Heating starts only while the controller
+# grants start permission (datapoint 3). Other programs: Sanarium, InfraPlus,
+# Steam Bath (as far as your controller has them).
+# -----------------------------------------------------------------------------
+climate:
+  - platform: klafs_baos
+    name: Sauna
+    id: klafs_climate
+    programs: ${programs}
+    min_temperature: 40
+    max_temperature: 100
+
+binary_sensor:
+  - platform: klafs_baos
+    name: Running
+    id: klafs_running
+    datapoint: 2
+    device_class: running
+  - platform: klafs_baos
+    name: Start Permission
+    id: klafs_start_permission
+    datapoint: 3
+    icon: mdi:shield-check
+  - platform: klafs_baos
+    name: Ready
+    id: klafs_ready
+    datapoint: 4
+    icon: mdi:check-circle-outline
+  - platform: klafs_baos
+    name: Drying
+    id: klafs_drying
+    datapoint: 5
+    icon: mdi:tumble-dryer
+  - platform: klafs_baos
+    name: Door Check
+    id: klafs_door_check
+    datapoint: 33
+    icon: mdi:door-closed-lock
+  # Datapoint 34 is 1 for a closed door. In standby the controller always
+  # reports "open" (manual, note 1).
+  - platform: klafs_baos
+    name: Door
+    id: klafs_door
+    datapoint: 34
+    device_class: door
+    filters:
+      - invert:
+  - platform: klafs_baos
+    name: Fault
+    id: klafs_fault
+    datapoint: 31
+    device_class: problem
+
+sensor:
+  # Unknown while the controller is in standby (manual, note 1)
+  - platform: klafs_baos
+    name: Temperature
+    id: klafs_temperature
+    datapoint: 16
+    unit_of_measurement: °C
+    device_class: temperature
+    state_class: measurement
+  - platform: klafs_baos
+    name: Remaining Time
+    id: klafs_remaining
+    datapoint: 13
+    unit_of_measurement: min
+    device_class: duration
+  - platform: klafs_baos
+    name: Error Code
+    id: klafs_error_code
+    datapoint: 31
+    icon: mdi:alert-circle-outline
+    entity_category: diagnostic
+  - platform: klafs_baos
+    name: Firmware Power Unit
+    datapoint: 301
+    entity_category: diagnostic
+  - platform: klafs_baos
+    name: Firmware Control Panel
+    datapoint: 302
+    entity_category: diagnostic
+
+switch:
+  - platform: klafs_baos
+    name: Cabin Light
+    id: klafs_cabin_light
+    datapoint: 21
+    state_datapoint: 23
+    icon: mdi:lightbulb
+  - platform: klafs_baos
+    name: Fan
+    id: klafs_fan
+    datapoint: 41
+    state_datapoint: 42
+    icon: mdi:fan
+    disabled_by_default: true
+  - platform: klafs_baos
+    name: GreenSauna
+    id: klafs_green
+    datapoint: 35
+    state_datapoint: 36
+    icon: mdi:leaf
+    disabled_by_default: true
+  - platform: klafs_baos
+    name: Light 1
+    id: klafs_light_1
+    datapoint: 201
+    state_datapoint: 203
+    icon: mdi:lightbulb-group
+    disabled_by_default: true
+
+number:
+  # The controller accepts 5-1080 min; its own limit and national standards apply.
+  - platform: klafs_baos
+    name: Operating Time
+    id: klafs_operating_time
+    datapoint: 11
+    state_datapoint: 12
+    min_value: 5
+    max_value: 360
+    step: 5
+    unit_of_measurement: min
+    device_class: duration
+    mode: box
+  # Ten bars on the control panel = steps of 10 %
+  - platform: klafs_baos
+    name: Cabin Light Brightness
+    id: klafs_cabin_light_level
+    datapoint: 24
+    state_datapoint: 25
+    min_value: 0
+    max_value: 100
+    step: 10
+    unit_of_measurement: "%"
+    icon: mdi:brightness-6
+  - platform: klafs_baos
+    name: Fan Level
+    id: klafs_fan_level
+    datapoint: 43
+    state_datapoint: 44
+    min_value: 0
+    max_value: 100
+    step: 10
+    unit_of_measurement: "%"
+    icon: mdi:fan-speed-1
+    disabled_by_default: true
+
+button:
+  - platform: restart
+    name: Restart
+    entity_category: diagnostic

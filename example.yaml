@@ -1,0 +1,63 @@
+# Device configuration for the ESPHome Device Builder. Create a new ESP32 device,
+# replace its YAML with this file and add the entries from secrets.yaml.example
+# to your secrets. Package and component are pulled from GitHub at build time.
+substitutions:
+  name: klafs-sauna
+  friendly_name: KLAFS Sauna
+  # tx_pin: GPIO17
+  # rx_pin: GPIO16
+  # programs: "Sauna, Sanarium"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: VERBOSE        # shows every frame; set to DEBUG once everything works
+  logs:
+    component: ERROR
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:   # reuses the API encryption key
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ${name}-fallback
+    password: !secret ap_password
+
+captive_portal:
+
+external_components:
+  - source: github://King007t/esphome-klafs-sauna@main
+    components: [klafs_baos]
+
+packages:
+  klafs: github://King007t/esphome-klafs-sauna/klafs-sauna.yaml@main
+
+# Local copies instead of GitHub:
+# external_components:
+#   - source:
+#       type: local
+#       path: components
+#     components: [klafs_baos]
+# packages:
+#   klafs: !include klafs-sauna.yaml
+
+# Identity captured from an original module with sniffer.yaml, if the
+# controller does not accept the placeholders:
+# klafs_baos:
+#   id: klafs
+#   server_items:
+#     1: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
