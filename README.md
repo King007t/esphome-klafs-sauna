@@ -7,8 +7,9 @@
 ![Status experimental](https://img.shields.io/badge/status-experimental-d4a017.svg)
 
 Native ESPHome integration for KLAFS **series 21** sauna controllers. The optional KLAFS KNX module is
-a board that plugs into a socket on the controller's main board. This project puts an ESP32 in its
-place and exposes the sauna to Home Assistant through the ESPHome API.
+a board that plugs into a socket on the controller's main board. In this project an
+adapter board and an ESP32 together replace it: the board plugs into the socket and isolates the data
+lines, the ESP32 does the module's job and exposes the sauna to Home Assistant through the ESPHome API.
 No KNX bus, no ETS, no cloud account.
 
 The project is designed for the ESPHome Device Builder add-on: the device configuration pulls

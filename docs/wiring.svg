@@ -14,7 +14,7 @@
   </defs>
   <rect width="1100" height="850" fill="#ffffff"/>
   <text x="550" y="38" font-size="22" font-weight="700" text-anchor="middle" fill="#1f2328">KLAFS sauna controller ↔ ESP32 wiring</text>
-  <text x="550" y="60" font-size="13" text-anchor="middle" fill="#57606a">An adapter board with a digital isolator takes the place of the KNX plug-in module · ESP32 outside the housing</text>
+  <text x="550" y="60" font-size="13" text-anchor="middle" fill="#57606a">Adapter board and ESP32 together replace the KNX plug-in module: the board connects and isolates, the ESP32 does the module's job</text>
 
   <!-- ===== Controller housing ===== -->
   <g filter="url(#shadow)">
@@ -71,7 +71,7 @@
   <rect x="260" y="379" width="7" height="7" fill="#8b949e"/>
   <rect x="272" y="379" width="7" height="7" fill="#8b949e"/>
 
-  <!-- ===== Adapter board in place of the KNX module ===== -->
+  <!-- ===== Adapter board: plug and isolator ===== -->
   <line x1="296" y1="202.5" x2="344" y2="202.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
   <line x1="296" y1="222.5" x2="344" y2="222.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
   <line x1="296" y1="242.5" x2="344" y2="242.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
@@ -94,7 +94,7 @@
   <line x1="296" y1="342.5" x2="352" y2="342.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
   <line x1="296" y1="362.5" x2="352" y2="362.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
   <line x1="296" y1="382.5" x2="352" y2="382.5" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
-  <text x="500" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">Adapter board (replaces the KNX module)</text>
+  <text x="500" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">Adapter board (plug and isolator)</text>
   <path d="M352 232 H374" fill="none" stroke="#ff7b72" stroke-width="2.5" stroke-dasharray="4 4"/>
   <rect x="374" y="222" width="42" height="20" rx="3" fill="#0b2545" stroke="#ff7b72"/>
   <text x="395" y="236" font-size="11" font-weight="600" text-anchor="middle" fill="#ffffff">VCC</text>
@@ -143,7 +143,7 @@
   <path d="M820 100 a10 10 0 0 1 10 -10 h220 a10 10 0 0 1 10 10 v26 h-240 z" fill="#24292f"/>
   </g>
   <text x="940.0" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">ESP32 DevKit (esp32dev)</text>
-  <text x="940" y="146" font-size="12" text-anchor="middle" fill="#57606a">outside the housing</text>
+  <text x="940" y="146" font-size="12" text-anchor="middle" fill="#57606a">outside, acts as the KNX module</text>
   <rect x="902" y="166" width="138" height="272" rx="6" fill="#0d1117" stroke="#30363d"/>
   <rect x="921" y="180" width="100" height="70" rx="3" fill="#c9d1d9" stroke="#8b949e"/>
   <text x="971" y="219" font-size="10" text-anchor="middle" fill="#1f2328">ESP32-WROOM-32</text>
